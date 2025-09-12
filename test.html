@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+        }
+        
+        .login-container, .register-container {
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            width: 400px;
+            margin: 0 auto;
+            border: 1px solid #334155;
+        }
+        
+        .register-container {
+            width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .login-header, .register-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .login-header h1, .register-header h1 {
+            color: #7dd3fc;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .login-header p, .register-header p {
+            color: #94a3b8;
+        }
+        
+        .login-form, .register-form {
+            margin-top: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #94a3b8;
+            font-weight: 500;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            background: #0f172a;
+            color: #e2e8f0;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #7dd3fc;
+            box-shadow: 0 0 0 2px rgba(125, 211, 252, 0.3);
+        }
+        
+        .form-group-radio {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .login-btn, .register-btn {
+            width: 100%;
+            padding: 12px;
+            background: #0369a1;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        
+        .login-btn:hover, .register-btn:hover {
+            background: #0ea5e9;
+        }
+        
+        .switch-form {
+            text-align: center;
+            margin-top: 20px;
+            color: #94a3b8;
+        }
+        
+        .switch-form a {
+            color: #7dd3fc;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        
+        .switch-form a:hover {
+            text-decoration: underline;
+        }
+        
+        .demo-accounts {
+            margin-top: 30px;
+            background: #0f172a;
+            border-radius: 8px;
+            padding: 20px;
+            border: 1px solid #334155;
+        }
+        
+        .demo-accounts h3 {
+            color: #7dd3fc;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .demo-account {
+            padding: 12px;
+            background: #1e293b;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .demo-account:hover {
+            background: #2d3748;
+        }
+        
+        .demo-account:last-child {
+            margin-bottom: 0;
+        }
+        
+        .demo-account p {
+            margin: 4px 0;
+            font-size: 0.9rem;
+        }
+        
+        .demo-account .username {
+            color: #7dd3fc;
+            font-weight: 500;
+        }
+        
+        .demo-account .password {
+            color: #94a3b8;
+        }
+        
+        .error-message {
+            color: #f87171;
+            text-align: center;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            display: none;
+        }
+        
+        .success-message {
+            color: #4ade80;
+            text-align: center;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            display: none;
+        }
+        
+        .courses-selection {
+            margin: 20px 0;
+        }
+        
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .course-checkbox {
+            display: none;
+        }
+        
+        .course-label {
+            display: block;
+            padding: 15px;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .course-checkbox:checked + .course-label {
+            background: #0369a1;
+            border-color: #7dd3fc;
+            box-shadow: 0 0 10px rgba(125, 211, 252, 0.5);
+        }
+        
+        /* Portal Styles */
+        .portal-container {
+            display: none;
+            width: 100%;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #1e293b;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            position: relative;
+            border: 1px solid #334155;
+        }
+        
+        h1 {
+            color: #7dd3fc;
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .department {
+            color: #94a3b8;
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+        
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #334155, transparent);
+            margin: 20px 0;
+        }
+        
+        .welcome {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #1e293b;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border: 1px solid #334155;
+        }
+        
+        h2 {
+            color: #7dd3fc;
+            margin-bottom: 10px;
+            font-size: 1.8rem;
+        }
+        
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+        }
+        
+        .sidebar {
+            background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 100%);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            color: #e0f2fe;
+            border: 1px solid #334155;
+        }
+        
+        .nav-item {
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .nav-item.active {
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .nav-item i {
+            margin-right: 12px;
+            font-size: 1.2rem;
+            width: 25px;
+            text-align: center;
+            color: #7dd3fc;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .card {
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border: 1px solid #334155;
+        }
+        
+        .card h3 {
+            color: #7dd3fc;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .card h3 .shape {
+            margin-right: 10px;
+        }
+        
+        .progress-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+        }
+        
+        .stat {
+            text-align: center;
+            flex: 1;
+            padding: 15px;
+            border-radius: 10px;
+            background: #0f172a;
+            margin: 0 8px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+            border: 1px solid #334155;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #7dd3fc;
+            margin-bottom: 5px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #94a3b8;
+            font-weight: 500;
+        }
+        
+        .event-list {
+            list-style-type: none;
+        }
+        
+        .event-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #334155;
+            display: flex;
+            align-items: center;
+        }
+        
+        .event-item:last-child {
+            border-bottom: none;
+        }
+        
+        .event-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #e2e8f0;
+        }
+        
+        .event-time {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+        
+        .shape-badge {
+            width: 40px;
+            height: 40px;
+            margin-right: 15px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .shape-circle {
+            background: #7e22ce;
+            background-image: linear-gradient(90deg, #7e22ce 0%, #a855f7 55%, #c084fc 100%);
+            border-radius: 50%;
+        }
+        
+        .shape-triangle {
+            width: 0;
+            height: 0;
+            border-left: 20px solid transparent;
+            border-right: 20px solid transparent;
+            border-bottom: 35px solid #7dd3fc;
+            background: transparent;
+        }
+        
+        .shape-square {
+            background: #16a34a;
+            background: linear-gradient(90deg, #15803d 0%, #22c55e 100%);
+        }
+        
+        .shape-hexagon {
+            background: #dc2626;
+            background: linear-gradient(90deg, #b91c1c 0%, #ef4444 100%);
+            position: relative;
+            width: 40px;
+            height: 23px;
+        }
+        
+        .shape-hexagon:before, .shape-hexagon:after {
+            content: "";
+            position: absolute;
+            width: 0;
+            border-left: 20px solid transparent;
+            border-right: 20px solid transparent;
+        }
+        
+        .shape-hexagon:before {
+            bottom: 100%;
+            border-bottom: 11.5px solid #dc2626;
+        }
+        
+        .shape-hexagon:after {
+            top: 100%;
+            border-top: 11.5px solid #dc2626;
+        }
+        
+        .back-button {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: #0369a1;
+            color: #e0f2fe;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        .back-button:hover {
+            background: #0ea5e9;
+        }
+        
+        .back-button i {
+            margin-right: 8px;
+        }
+        
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .active-page {
+            display: block;
+        }
+        
+        .courses-grid-portal {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .course-card {
+            background: #1e293b;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+            border: 1px solid #334155;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .course-card h4 {
+            color: #7dd3fc;
+            margin-bottom: 10px;
+        }
+        
+        .course-card p {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+        
+        .attendance-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .attendance-table th, .attendance-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #334155;
+        }
+        
+        .attendance-table th {
+            background-color: #0f172a;
+            color: #7dd3fc;
+            font-weight: 600;
+        }
+        
+        .attendance-table tr:hover {
+            background-color: #1e293b;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background-color: #334155;
+            border-radius: 5px;
+            margin-top: 5px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            border-radius: 5px;
+            background: linear-gradient(90deg, #15803d 0%, #22c55e 100%);
+            box-shadow: 0 0 10px rgba(34, 197, 94, 0.3);
+        }
+        
+        .grades-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .grades-table th, .grades-table td {
+            padding: 12px 15px;
+            text-align: center;
+            border-bottom: 1px solid #334155;
+        }
+        
+        .grades-table th {
+            background-color: #0f172a;
+            color: #7dd3fc;
+            font-weight: 600;
+        }
+        
+        .grades-table td:first-child {
+            text-align: left;
+            font-weight: 500;
+        }
+        
+        .grades-table tr:hover {
+            background-color: #1e293b;
+        }
+        
+        .grade-score {
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+        
+        .grade-total {
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
+        
+        .grade-percentage {
+            font-weight: bold;
+            color: #7dd3fc;
+        }
+        
+        .grade-A {
+            color: #22c55e;
+        }
+        
+        .grade-B {
+            color: #7dd3fc;
+        }
+        
+        .grade-C {
+            color: #eab308;
+        }
+        
+        .grade-D {
+            color: #f97316;
+        }
+        
+        .grade-F {
+            color: #ef4444;
+        }
+        
+        .grades-summary {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .summary-card {
+            background: #0f172a;
+            border-radius: 10px;
+            padding: 20px;
+            flex: 1;
+            min-width: 200px;
+            margin: 0 10px 20px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            border: 1px solid #334155;
+        }
+        
+        .summary-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #7dd3fc;
+            margin-bottom: 5px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .summary-label {
+            font-size: 0.9rem;
+            color: #94a3b8;
+            font-weight: 500;
+        }
+        
+        .profile-section {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .profile-pic {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: #e0f2fe;
+            margin-right: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+	
+
+.team-box {
+    position: absolute;
+    top: -15px;
+    right: -75px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 12px;
+    min-width: 180px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+}
+
+.team-box h4 {
+    color: #7dd3fc;
+    font-size: 0.9rem;
+    margin: 0 0 8px 0;
+    text-align: center;
+}
+
+.team-member {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+    font-size: 0.8rem;
+}
+
+.team-member:last-child {
+    margin-bottom: 0;
+}
+
+.member-name {
+    color: #e2e8f0;
+    font-weight: 500;
+}
+
+.member-id {
+    color: #94a3b8;
+    font-family: monospace;
+}        
+        .profile-info h3 {
+            color: #7dd3fc;
+            margin-bottom: 5px;
+        }
+        
+        .profile-info p {
+            color: #94a3b8;
+        }
+        
+        @media (max-width: 992px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .progress-stats, .grades-summary {
+                flex-direction: column;
+            }
+            
+            .stat, .summary-card {
+                margin: 8px 0;
+            }
+            
+            .back-button {
+                position: relative;
+                top: 0;
+                left: 0;
+                margin-bottom: 15px;
+                display: inline-block;
+            }
+            
+            .grades-table {
+                font-size: 0.85rem;
+            }
+            
+            .grades-table th, .grades-table td {
+                padding: 8px 10px;
+            }
+            
+            .login-container, .register-container {
+                width: 90%;
+                padding: 30px 20px;
+            }
+            
+            .register-container {
+                width: 90%;
+            }
+            
+            .profile-section {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .profile-pic {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .courses-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<header> <div class="team-box">
+                    <h4>Project Team</h4>
+                    <div class="team-member">
+                        <span class="member-name">Aaron</span>
+                        <span class="member-id">2360303</span>
+                    </div>
+                    <div class="team-member">
+                        <span class="member-name">Rose</span>
+                        <span class="member-id">2360451</span>
+                    </div>
+                    <div class="team-member">
+                        <span class="member-name">Aryaahi</span>
+                        <span class="member-id">2360342</span>
+                    </div>
+</header>
+<body>
+    <div class="container">
+        <!-- Login Page -->
+        <div id="loginPage">
+            <div class="login-container">
+                <div class="login-header">
+                    <h1>Student Portal</h1>
+                    <p>CSE & AIML Department</p>
+                </div>
+                
+                <div class="login-form">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" placeholder="Enter your username">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="Enter your password">
+                    </div>
+                    
+                    <button class="login-btn" onclick="login()">Login</button>
+                    
+                    <div class="error-message" id="errorMessage">
+                        Invalid username or password. Please try again.
+                    </div>
+                    
+                    <div class="success-message" id="successMessage">
+                        Registration successful! Please login.
+                    </div>
+                </div>
+                
+                <div class="switch-form">
+                    <p>Don't have an account? <a onclick="showRegisterPage()">Register here</a></p>
+                </div>
+                
+                <div class="demo-accounts">
+                    <h3>Demo Accounts</h3>
+                    <div class="demo-account" onclick="fillLogin('aaron', 'password123')">
+                        <p class="username">Username: aaron</p>
+                        <p class="password">Password: password123</p>
+                    </div>
+                    <div class="demo-account" onclick="fillLogin('sarah', 'student123')">
+                        <p class="username">Username: sarah</p>
+                        <p class="password">Password: student123</p>
+                    </div>
+                    <div class="demo-account" onclick="fillLogin('john', 'demo123')">
+                        <p class="username">Username: john</p>
+                        <p class="password">Password: demo123</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Registration Page -->
+        <div id="registerPage" class="register-container" style="display: none;">
+            <div class="register-header">
+                <h1>Create Account</h1>
+                <p>Register for the Student Portal</p>
+            </div>
+            
+            <div class="register-form">
+                <div class="form-group">
+                    <label for="regName">Full Name</label>
+                    <input type="text" id="regName" placeholder="Enter your full name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="regUsername">Username</label>
+                    <input type="text" id="regUsername" placeholder="Choose a username">
+                </div>
+                
+                <div class="form-group">
+                    <label for="regPassword">Password</label>
+                    <input type="password" id="regPassword" placeholder="Create a password">
+                </div>
+                
+                <div class="form-group">
+                    <label>Department</label>
+                    <div class="form-group-radio">
+                        <div class="radio-option">
+                            <input type="radio" id="deptCSE" name="department" value="CSE" checked>
+                            <label for="deptCSE">CSE Department</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="deptAIML" name="department" value="AIML">
+                            <label for="deptAIML">AIML Department</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="courses-selection">
+                    <label>Select Courses</label>
+                    <p class="form-hint">Choose the courses you want to enroll in</p>
+                    
+                    <div class="courses-grid">
+                        <input type="checkbox" id="course1" class="course-checkbox" value="Internet Web Programming">
+                        <label for="course1" class="course-label">Internet Web Programming</label>
+                        
+                        <input type="checkbox" id="course2" class="course-checkbox" value="Data Structures">
+                        <label for="course2" class="course-label">Data Structures</label>
+                        
+                        <input type="checkbox" id="course3" class="course-checkbox" value="Database Systems">
+                        <label for="course3" class="course-label">Database Systems</label>
+                        
+                        <input type="checkbox" id="course4" class="course-checkbox" value="Software Engineering">
+                        <label for="course4" class="course-label">Software Engineering</label>
+                        
+                        <input type="checkbox" id="course5" class="course-checkbox" value="Computer Networks">
+                        <label for="course5" class="course-label">Computer Networks</label>
+                        
+                        <input type="checkbox" id="course6" class="course-checkbox" value="ML Technologies">
+                        <label for="course6" class="course-label">ML Technologies</label>
+                    </div>
+                </div>
+                
+                <button class="register-btn" onclick="register()">Register</button>
+                
+                <div class="error-message" id="regErrorMessage">
+                    Please fill all fields and select at least one course.
+                </div>
+                
+                <div class="switch-form">
+                    <p>Already have an account? <a onclick="showLoginPage()">Login here</a></p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Portal Content -->
+        <div id="portalPage" class="portal-container">
+            <header>
+                <button class="back-button" id="backButton" style="display: none;">
+                    <i class="fas fa-arrow-left"></i> Back to Home
+                </button>
+                <h1>Student Portal</h1>
+                <p class="department">CSE & AIML Department</p>
+            </header>
+            
+            <hr>
+            
+            <!-- Home Page -->
+            <div id="homePage" class="page active-page">
+                <section class="welcome">
+                    <div class="profile-section">
+                        <div class="profile-pic" id="profileInitial">A</div>
+                        <div class="profile-info">
+                            <h3 id="welcomeMessage">Welcome back, Aaron</h3>
+                            <p id="departmentInfo">Computer Science & Engineering - 5th Semester</p>
+                        </div>
+                    </div>
+                    <p>Here's what's happening in your academic journey today.</p>
+                </section>
+                
+                <div class="dashboard">
+                    <div class="sidebar">
+                        <div class="nav-item active" onclick="showPage('homePage')">
+                            <i class="fas fa-home"></i> Dashboard
+                        </div>
+                        <div class="nav-item" onclick="showPage('coursesPage')">
+                            <i class="fas fa-book"></i> My Courses
+                        </div>
+                        <div class="nav-item" onclick="showPage('attendancePage')">
+                            <i class="fas fa-calendar-check"></i> Attendance
+                        </div>
+                        <div class="nav-item" onclick="showPage('labsPage')">
+                            <i class="fas fa-flask"></i> Lab Sessions
+                        </div>
+                        <div class="nav-item" onclick="showPage('projectsPage')">
+                            <i class="fas fa-project-diagram"></i> My Projects
+                        </div>
+                        <div class="nav-item" onclick="showPage('gradesPage')">
+                            <i class="fas fa-chart-bar"></i> Grades
+                        </div>
+                        <div class="nav-item" onclick="showPage('messagesPage')">
+                            <i class="fas fa-comments"></i> Messages
+                        </div>
+                        <div class="nav-item" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </div>
+                    </div>
+                    
+                    <div class="main-content">
+                        <div class="card">
+                            <h3>
+                                <div class="shape shape-circle"></div>
+                                Semester 5TH Progress
+                            </h3>
+                            <p>Track your academic progression this semester.</p>
+                            
+                            <div class="progress-stats">
+                                <div class="stat">
+                                    <div class="stat-value">0</div>
+                                    <div class="stat-label">Credits Earned</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value" id="currentGPA">0.0</div>
+                                    <div class="stat-label">Current GPA</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">0</div>
+                                    <div class="stat-label">Total Credits</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <h3>
+                                <div class="shape shape-triangle"></div>
+                                Upcoming Events
+                            </h3>
+                            <ul class="event-list">
+                                <li class="event-item">
+                                    <div class="shape-badge shape-circle"></div>
+                                    <div>
+                                        <div class="event-title">Orientation Session</div>
+                                        <div class="event-time">Tomorrow, 10:00 AM</div>
+                                    </div>
+                                </li>
+                                <li class="event-item">
+                                    <div class="shape-badge shape-square"></div>
+                                    <div>
+                                        <div class="event-title">Department Meeting</div>
+                                        <div class="event-time">Friday, 2:00 PM</div>
+                                    </div>
+                                </li>
+                                <li class="event-item">
+                                    <div class="shape-badge shape-hexagon"></div>
+                                    <div>
+                                        <div class="event-title">Library Workshop</div>
+                                        <div class="event-time">Next Monday, 11:00 AM</div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Courses Page -->
+            <div id="coursesPage" class="page">
+                <section class="welcome">
+                    <h2>My Courses</h2>
+                    <p>Your enrolled courses for Semester 5TH</p>
+                </section>
+                
+                <div class="courses-grid-portal" id="coursesGrid">
+                    <!-- Courses will be populated by JavaScript -->
+                </div>
+            </div>
+            
+            <!-- Attendance Page -->
+            <div id="attendancePage" class="page">
+                <section class="welcome">
+                    <h2>Attendance Record</h2>
+                    <p>Your attendance summary for Semester 5TH</p>
+                </section>
+                
+                <div class="card">
+                    <h3>Overall Attendance: <span id="overallAttendance">0%</span></h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="attendanceProgressBar" style="width: 0%"></div>
+                    </div>
+                    
+                    <table class="attendance-table" id="attendanceTable">
+                        <thead>
+                            <tr>
+                                <th>Course</th>
+                                <th>Present</th>
+                                <th>Absent</th>
+                                <th>Percentage</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Attendance data will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Labs Page -->
+            <div id="labsPage" class="page">
+                <section class="welcome">
+                    <h2>Lab Sessions</h2>
+                    <p>Your laboratory sessions and schedules</p>
+                </section>
+                <div class="card">
+                    <h3>Upcoming Lab Sessions</h3>
+                    <ul class="event-list">
+                        <li class="event-item">
+                            <div class="shape-badge shape-circle"></div>
+                            <div>
+                                <div class="event-title">Programming Basics Lab</div>
+                                <div class="event-time">Next week - Lab A</div>
+                            </div>
+                        </li>
+                        <li class="event-item">
+                            <div class="shape-badge shape-square"></div>
+                            <div>
+                                <div class="event-title">Intro to Databases Lab</div>
+                                <div class="event-time">Two weeks - Lab B</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Projects Page -->
+            <div id="projectsPage" class="page">
+                <section class="welcome">
+                    <h2>My Projects</h2>
+                    <p>Your current and completed projects</p>
+                </section>
+                <div class="card">
+                    <h3>No Active Projects</h3>
+                    <p>You haven't started any projects yet. Check back later.</p>
+                </div>
+            </div>
+            
+            <!-- Grades Page -->
+            <div id="gradesPage" class="page">
+                <section class="welcome">
+                    <h2>Grades</h2>
+                    <p>Your academic performance for Semester 5TH</p>
+                </section>
+                
+                <div class="grades-summary">
+                    <div class="summary-card">
+                        <div class="summary-value" id="summaryGPA">0.0</div>
+                        <div class="summary-label">Current GPA</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-value" id="summaryAverage">0%</div>
+                        <div class="summary-label">Overall Average</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-value">0</div>
+                        <div class="summary-label">Credits Completed</div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Course Grades</h3>
+                    <p>No grades available yet. Your performance will appear here after assessments.</p>
+                    <table class="grades-table" id="gradesTable">
+                        <thead>
+                            <tr>
+                                <th>Course</th>
+                                <th>Assignment<br><span class="grade-total">(Out of 50)</span></th>
+                                <th>Midterm<br><span class="grade-total">(Out of 50)</span></th>
+                                <th>Final<br><span class="grade-total">(Out of 100)</span></th>
+                                <th>Total<br><span class="grade-total">(Out of 200)</span></th>
+                                <th>Percentage</th>
+                                <th>Grade</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Grades data will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Messages Page -->
+            <div id="messagesPage" class="page">
+                <section class="welcome">
+                    <h2>Messages</h2>
+                    <p>Your communication inbox</p>
+                </section>
+                <div class="card">
+                    <h3>Welcome Message</h3>
+                    <ul class="event-list">
+                        <li class="event-item">
+                            <div class="shape-badge shape-circle"></div>
+                            <div>
+                                <div class="event-title">System Administrator</div>
+                                <div class="event-time">Today - Welcome to the Student Portal! You can check your courses, attendance, and grades here.</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Student database
+        const students = {
+            "aaron": {
+                password: "password123",
+                name: "Aaron",
+                department: "CSE",
+                courses: ["Internet Web Programming", "Data Structures", "Database Systems"],
+                grades: {
+                    "Internet Web Programming": { assignment: 45, midterm: 42, final: 88 },
+                    "Data Structures": { assignment: 48, midterm: 46, final: 92 },
+                    "Database Systems": { assignment: 43, midterm: 41, final: 84 }
+                },
+                attendance: {
+                    "Internet Web Programming": 89,
+                    "Data Structures": 96,
+                    "Database Systems": 82
+                }
+            },
+            "sarah": {
+                password: "student123",
+                name: "Sarah",
+                department: "AIML",
+                courses: ["Software Engineering", "Computer Networks", "ML Technologies"],
+                grades: {
+                    "Software Engineering": { assignment: 47, midterm: 44, final: 89 },
+                    "Computer Networks": { assignment: 46, midterm: 45, final: 91 },
+                    "ML Technologies": { assignment: 49, midterm: 47, final: 94 }
+                },
+                attendance: {
+                    "Software Engineering": 86,
+                    "Computer Networks": 93,
+                    "ML Technologies": 79
+                }
+            },
+            "john": {
+                password: "demo123",
+                name: "John",
+                department: "CSE",
+                courses: ["Internet Web Programming", "Computer Networks", "Software Engineering"],
+                grades: {
+                    "Internet Web Programming": { assignment: 42, midterm: 38, final: 82 },
+                    "Computer Networks": { assignment: 44, midterm: 40, final: 85 },
+                    "Software Engineering": { assignment: 45, midterm: 42, final: 87 }
+                },
+                attendance: {
+                    "Internet Web Programming": 85,
+                    "Computer Networks": 90,
+                    "Software Engineering": 88
+                }
+            }
+        };
+
+        // Available courses
+        const availableCourses = [
+            "Internet Web Programming",
+            "Data Structures",
+            "Database Systems",
+            "Software Engineering",
+            "Computer Networks",
+            "ML Technologies"
+        ];
+
+        // Function to show registration page
+        function showRegisterPage() {
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('registerPage').style.display = 'block';
+            document.getElementById('regErrorMessage').style.display = 'none';
+        }
+
+        // Function to show login page
+        function showLoginPage() {
+            document.getElementById('registerPage').style.display = 'none';
+            document.getElementById('loginPage').style.display = 'block';
+            document.getElementById('errorMessage').style.display = 'none';
+        }
+
+        // Function to fill login form with demo account details
+        function fillLogin(username, password) {
+            document.getElementById('username').value = username;
+            document.getElementById('password').value = password;
+        }
+
+        // Auth state
+        let authToken = sessionStorage.getItem('authToken') || null;
+        let currentUsername = sessionStorage.getItem('currentUsername') || null;
+
+        // Helper: build studentData from backend responses to fit UI
+        async function buildStudentData() {
+            const headers = authToken ? { 'Authorization': `Bearer ${authToken}` } : {};
+
+            // Profile
+            const profileRes = await fetch('/api/profile', { headers });
+            if (!profileRes.ok) throw new Error('Failed to load profile');
+            const profile = await profileRes.json();
+
+            // Courses
+            const coursesRes = await fetch('/api/courses', { headers });
+            if (!coursesRes.ok) throw new Error('Failed to load courses');
+            const coursesJson = await coursesRes.json();
+            const coursesArr = (coursesJson.courses || []).map(c => c.name);
+
+            // Attendance
+            const attRes = await fetch('/api/attendance', { headers });
+            if (!attRes.ok) throw new Error('Failed to load attendance');
+            const attJson = await attRes.json();
+            const attendanceMap = {};
+            if (attJson.attendance) {
+                Object.entries(attJson.attendance).forEach(([course, val]) => {
+                    attendanceMap[course] = val.percentage ?? 0;
+                });
+            }
+
+            // Grades
+            const gradesRes = await fetch('/api/grades', { headers });
+            if (!gradesRes.ok) throw new Error('Failed to load grades');
+            const gradesJson = await gradesRes.json();
+            const gradesMap = {};
+            if (gradesJson.grades) {
+                Object.entries(gradesJson.grades).forEach(([course, g]) => {
+                    gradesMap[course] = {
+                        assignment: g.assignment ?? 0,
+                        midterm: g.midterm ?? 0,
+                        final: g.final ?? 0
+                    };
+                });
+            }
+
+            return {
+                name: profile.name,
+                department: profile.department,
+                courses: coursesArr,
+                attendance: attendanceMap,
+                grades: gradesMap
+            };
+        }
+
+        // Registration function (backend API)
+        async function register() {
+            const name = document.getElementById('regName').value;
+            const username = document.getElementById('regUsername').value;
+            const password = document.getElementById('regPassword').value;
+            const department = document.querySelector('input[name="department"]:checked').value;
+
+            // Get selected courses
+            const selectedCourses = [];
+            document.querySelectorAll('.course-checkbox:checked').forEach(checkbox => {
+                selectedCourses.push(checkbox.value);
+            });
+
+            // Validate inputs
+            if (!name || !username || !password || selectedCourses.length === 0) {
+                const el = document.getElementById('regErrorMessage');
+                el.textContent = 'Please fill all fields and select at least one course.';
+                el.style.display = 'block';
+                return;
+            }
+
+            try {
+                const res = await fetch('/api/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, username, password, department, courses: selectedCourses })
+                });
+
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                    const msg = data.error || 'Registration failed';
+                    const el = document.getElementById('regErrorMessage');
+                    el.textContent = msg;
+                    el.style.display = 'block';
+                    return;
+                }
+
+                document.getElementById('regErrorMessage').style.display = 'none';
+                showLoginPage();
+                document.getElementById('successMessage').style.display = 'block';
+                document.getElementById('username').value = username;
+            } catch (e) {
+                const el = document.getElementById('regErrorMessage');
+                el.textContent = 'Network error. Please try again.';
+                el.style.display = 'block';
+            }
+        }
+
+        // Login function (backend API)
+        async function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            try {
+                const res = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                    document.getElementById('errorMessage').style.display = 'block';
+                    return;
+                }
+
+                authToken = data.token;
+                currentUsername = data.user?.username || username;
+                sessionStorage.setItem('authToken', authToken);
+                sessionStorage.setItem('currentUsername', currentUsername);
+
+                const studentData = await buildStudentData();
+
+                // Show portal and hide login
+                document.getElementById('loginPage').style.display = 'none';
+                document.getElementById('portalPage').style.display = 'block';
+                updatePortal(studentData);
+            } catch (e) {
+                document.getElementById('errorMessage').style.display = 'block';
+            }
+        }
+
+        // Function to update portal with user data
+        function updatePortal(studentData) {
+            // Update welcome message
+            document.getElementById('welcomeMessage').textContent = `Welcome back, ${studentData.name}`;
+            document.getElementById('profileInitial').textContent = studentData.name.charAt(0);
+            document.getElementById('departmentInfo').textContent = `${studentData.department} Department - 5th Semester`;
+            
+            // Update courses
+            updateCourses(studentData);
+            
+            // Update attendance
+            updateAttendance(studentData);
+            
+            // Update grades
+            updateGrades(studentData);
+        }
+
+        // Function to update courses
+        function updateCourses(studentData) {
+            const coursesGrid = document.getElementById('coursesGrid');
+            coursesGrid.innerHTML = '';
+            
+            const courseDetails = {
+                "Internet Web Programming": { code: "CSE405", instructor: "Dr. Smith", schedule: "Mon, Wed 10:00-11:30" },
+                "Data Structures": { code: "CSE301", instructor: "Prof. Johnson", schedule: "Tue, Thu 9:00-10:30" },
+                "Database Systems": { code: "CSE320", instructor: "Dr. Williams", schedule: "Mon, Fri 14:00-15:30" },
+                "Software Engineering": { code: "CSE350", instructor: "Prof. Brown", schedule: "Tue, Thu 11:00-12:30" },
+                "Computer Networks": { code: "CSE340", instructor: "Dr. Davis", schedule: "Wed, Fri 10:00-11:30" },
+                "ML Technologies": { code: "ML410", instructor: "Prof. Miller", schedule: "Mon, Thu 15:00-16:30" }
+            };
+            
+            if (studentData.courses && studentData.courses.length > 0) {
+                studentData.courses.forEach(course => {
+                    const details = courseDetails[course] || { code: 'N/A', instructor: 'N/A', schedule: 'N/A' };
+                    
+                    const courseCard = document.createElement('div');
+                    courseCard.className = 'course-card';
+                    courseCard.innerHTML = `
+                        <h4>${course}</h4>
+                        <p><strong>Code:</strong> ${details.code}</p>
+                        <p><strong>Instructor:</strong> ${details.instructor}</p>
+                        <p><strong>Schedule:</strong> ${details.schedule}</p>
+                    `;
+                    
+                    coursesGrid.appendChild(courseCard);
+                });
+            } else {
+                coursesGrid.innerHTML = '<p>No courses enrolled yet.</p>';
+            }
+        }
+
+        // Function to update attendance
+        function updateAttendance(studentData) {
+            const attendanceTable = document.getElementById('attendanceTable').querySelector('tbody');
+            attendanceTable.innerHTML = '';
+            
+            let totalAttendance = 0;
+            let courseCount = 0;
+            
+            if (studentData.attendance && Object.keys(studentData.attendance).length > 0) {
+                for (const [course, percentage] of Object.entries(studentData.attendance)) {
+                    const row = document.createElement('tr');
+                    
+                    // Calculate present and absent based on percentage (assuming 30 classes)
+                    const present = Math.round(percentage * 30 / 100);
+                    const absent = 30 - present;
+                    
+                    row.innerHTML = `
+                        <td>${course}</td>
+                        <td>${present}</td>
+                        <td>${absent}</td>
+                        <td>${percentage}%</td>
+                    `;
+                    
+                    attendanceTable.appendChild(row);
+                    
+                    totalAttendance += percentage;
+                    courseCount++;
+                }
+                
+                // Update overall attendance
+                const overallAttendance = Math.round(totalAttendance / courseCount);
+                document.getElementById('overallAttendance').textContent = `${overallAttendance}%`;
+                document.getElementById('attendanceProgressBar').style.width = `${overallAttendance}%`;
+            } else {
+                attendanceTable.innerHTML = '<tr><td colspan="4" style="text-align: center;">No attendance records yet.</td></tr>';
+                document.getElementById('overallAttendance').textContent = '0%';
+                document.getElementById('attendanceProgressBar').style.width = '0%';
+            }
+        }
+
+        // Function to update grades
+        function updateGrades(studentData) {
+            const gradesTable = document.getElementById('gradesTable').querySelector('tbody');
+            gradesTable.innerHTML = '';
+            
+            if (studentData.grades && Object.keys(studentData.grades).length > 0) {
+                let totalPercentage = 0;
+                let courseCount = 0;
+                
+                for (const [course, grades] of Object.entries(studentData.grades)) {
+                    // Skip courses with all zeros (new users)
+                    if (grades.assignment === 0 && grades.midterm === 0 && grades.final === 0) {
+                        continue;
+                    }
+                    
+                    const total = grades.assignment + grades.midterm + grades.final;
+                    const percentage = (total / 200) * 100;
+                    
+                    // Determine grade based on percentage
+                    let grade, gradeClass;
+                    if (percentage >= 90) {
+                        grade = 'A';
+                        gradeClass = 'grade-A';
+                    } else if (percentage >= 80) {
+                        grade = 'B';
+                        gradeClass = 'grade-B';
+                    } else if (percentage >= 70) {
+                        grade = 'C';
+                        gradeClass = 'grade-C';
+                    } else if (percentage >= 60) {
+                        grade = 'D';
+                        gradeClass = 'grade-D';
+                    } else {
+                        grade = 'F';
+                        gradeClass = 'grade-F';
+                    }
+                    
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${course}</td>
+                        <td><span class="grade-score">${grades.assignment}</span>/50</td>
+                        <td><span class="grade-score">${grades.midterm}</span>/50</td>
+                        <td><span class="grade-score">${grades.final}</span>/100</td>
+                        <td><span class="grade-score">${total}</span>/200</td>
+                        <td class="grade-percentage">${percentage.toFixed(1)}%</td>
+                        <td class="${gradeClass}">${grade}</td>
+                    `;
+                    
+                    gradesTable.appendChild(row);
+                    
+                    totalPercentage += percentage;
+                    courseCount++;
+                }
+                
+                if (courseCount > 0) {
+                    // Update summary values
+                    const overallAverage = (totalPercentage / courseCount).toFixed(1);
+                    document.getElementById('summaryAverage').textContent = `${overallAverage}%`;
+                    
+                    // Calculate GPA (simplified)
+                    const gpa = (overallAverage / 100 * 4).toFixed(2);
+                    document.getElementById('summaryGPA').textContent = gpa;
+                    document.getElementById('currentGPA').textContent = gpa;
+                }
+            }
+            
+            // If no grades or all zeros, show empty state
+            if (gradesTable.innerHTML === '') {
+                gradesTable.innerHTML = '<tr><td colspan="7" style="text-align: center;">No grades available yet.</td></tr>';
+            }
+        }
+
+        // Handle Enter key press in password field
+        document.getElementById('password').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                login();
+            }
+        });
+
+        // Check if user is already logged in (via backend token)
+        window.addEventListener('load', async function() {
+            authToken = sessionStorage.getItem('authToken');
+            currentUsername = sessionStorage.getItem('currentUsername');
+            if (authToken && currentUsername) {
+                try {
+                    const studentData = await buildStudentData();
+                    document.getElementById('loginPage').style.display = 'none';
+                    document.getElementById('portalPage').style.display = 'block';
+                    updatePortal(studentData);
+                    return;
+                } catch (e) {
+                    // token invalid; clear and show login
+                    sessionStorage.removeItem('authToken');
+                    sessionStorage.removeItem('currentUsername');
+                }
+            }
+
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('registered') === 'true') {
+                document.getElementById('successMessage').style.display = 'block';
+            }
+        });
+
+        // Logout function
+        function logout() {
+            sessionStorage.removeItem('authToken');
+            sessionStorage.removeItem('currentUsername');
+            authToken = null;
+            currentUsername = null;
+            document.getElementById('portalPage').style.display = 'none';
+            document.getElementById('loginPage').style.display = 'block';
+        }
+
+        // Page navigation functions
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active-page');
+            });
+            
+            // Show the selected page
+            document.getElementById(pageId).classList.add('active-page');
+            
+            // Update active navigation item
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Find and activate the corresponding nav item
+            const navItems = document.querySelectorAll('.nav-item');
+            for (let i = 0; i < navItems.length; i++) {
+                if (navItems[i].getAttribute('onclick') === `showPage('${pageId}')`) {
+                    navItems[i].classList.add('active');
+                    break;
+                }
+            }
+            
+            // Show back button when not on home page
+            if (pageId !== 'homePage') {
+                document.getElementById('backButton').style.display = 'flex';
+            } else {
+                document.getElementById('backButton').style.display = 'none';
+            }
+            
+            // Scroll to top when changing pages
+            window.scrollTo(0, 0);
+        }
+        
+        // Add event listener to back button
+        document.getElementById('backButton').addEventListener('click', function() {
+            showPage('homePage');
+        });
+    </script>
+</body>
+</html>

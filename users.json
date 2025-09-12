@@ -1,0 +1,317 @@
+{
+  "aaron": {
+    "password": "cGFzc3dvcmQxMjNzYWx0",
+    "name": "Aaron",
+    "department": "CSE",
+    "semester": "5th",
+    "courses": [
+      "Internet Web Programming",
+      "Data Structures",
+      "Database Systems"
+    ],
+    "grades": {
+      "Internet Web Programming": {
+        "assignment": 45,
+        "midterm": 42,
+        "final": 88,
+        "total": 175,
+        "percentage": 87.5,
+        "grade": "A"
+      },
+      "Data Structures": {
+        "assignment": 48,
+        "midterm": 46,
+        "final": 92,
+        "total": 186,
+        "percentage": 93,
+        "grade": "A"
+      },
+      "Database Systems": {
+        "assignment": 43,
+        "midterm": 41,
+        "final": 84,
+        "total": 168,
+        "percentage": 84,
+        "grade": "B"
+      }
+    },
+    "attendance": {
+      "Internet Web Programming": {
+        "present": 27,
+        "absent": 3,
+        "total": 30,
+        "percentage": 90
+      },
+      "Data Structures": {
+        "present": 29,
+        "absent": 1,
+        "total": 30,
+        "percentage": 97
+      },
+      "Database Systems": {
+        "present": 25,
+        "absent": 5,
+        "total": 30,
+        "percentage": 83
+      }
+    },
+    "gpa": 3.47,
+    "creditsCompleted": 18,
+    "profile": {
+      "email": "aaron@student.edu",
+      "phone": "+1234567890",
+      "address": "123 Student St, City, State",
+      "dateOfBirth": "2000-01-15",
+      "enrollmentDate": "2023-08-01"
+    }
+  },
+  "sarah": {
+    "password": "c3R1ZGVudDEyM3NhbHQ=",
+    "name": "Sarah",
+    "department": "AIML",
+    "semester": "5th",
+    "courses": [
+      "Software Engineering",
+      "Computer Networks",
+      "ML Technologies"
+    ],
+    "grades": {
+      "Software Engineering": {
+        "assignment": 47,
+        "midterm": 44,
+        "final": 89,
+        "total": 180,
+        "percentage": 90,
+        "grade": "A"
+      },
+      "Computer Networks": {
+        "assignment": 46,
+        "midterm": 45,
+        "final": 91,
+        "total": 182,
+        "percentage": 91,
+        "grade": "A"
+      },
+      "ML Technologies": {
+        "assignment": 49,
+        "midterm": 47,
+        "final": 94,
+        "total": 190,
+        "percentage": 95,
+        "grade": "A"
+      }
+    },
+    "attendance": {
+      "Software Engineering": {
+        "present": 26,
+        "absent": 4,
+        "total": 30,
+        "percentage": 87
+      },
+      "Computer Networks": {
+        "present": 28,
+        "absent": 2,
+        "total": 30,
+        "percentage": 93
+      },
+      "ML Technologies": {
+        "present": 24,
+        "absent": 6,
+        "total": 30,
+        "percentage": 80
+      }
+    },
+    "gpa": 3.73,
+    "creditsCompleted": 18,
+    "profile": {
+      "email": "sarah@student.edu",
+      "phone": "+1234567891",
+      "address": "456 Campus Ave, City, State",
+      "dateOfBirth": "2001-03-22",
+      "enrollmentDate": "2023-08-01"
+    }
+  },
+  "john": {
+    "password": "ZGVtbzEyM3NhbHQ=",
+    "name": "John",
+    "department": "CSE",
+    "semester": "5th",
+    "courses": [
+      "Internet Web Programming",
+      "Computer Networks",
+      "Software Engineering"
+    ],
+    "grades": {
+      "Internet Web Programming": {
+        "assignment": 42,
+        "midterm": 38,
+        "final": 82,
+        "total": 162,
+        "percentage": 81,
+        "grade": "B"
+      },
+      "Computer Networks": {
+        "assignment": 44,
+        "midterm": 40,
+        "final": 85,
+        "total": 169,
+        "percentage": 84.5,
+        "grade": "B"
+      },
+      "Software Engineering": {
+        "assignment": 45,
+        "midterm": 42,
+        "final": 87,
+        "total": 174,
+        "percentage": 87,
+        "grade": "A"
+      }
+    },
+    "attendance": {
+      "Internet Web Programming": {
+        "present": 26,
+        "absent": 4,
+        "total": 30,
+        "percentage": 87
+      },
+      "Computer Networks": {
+        "present": 27,
+        "absent": 3,
+        "total": 30,
+        "percentage": 90
+      },
+      "Software Engineering": {
+        "present": 26,
+        "absent": 4,
+        "total": 30,
+        "percentage": 87
+      }
+    },
+    "gpa": 3.4,
+    "creditsCompleted": 18,
+    "profile": {
+      "email": "john@student.edu",
+      "phone": "+1234567892",
+      "address": "789 University Blvd, City, State",
+      "dateOfBirth": "1999-11-08",
+      "enrollmentDate": "2023-08-01"
+    }
+  },
+  "archana": {
+    "password": "cGFzc3dvcmQxMjNzYWx0",
+    "name": "Archana K S ",
+    "department": "CSE",
+    "semester": "5th",
+    "courses": [
+      "Internet Web Programming",
+      "Software Engineering"
+    ],
+    "grades": {
+      "Internet Web Programming": {
+        "assignment": 0,
+        "midterm": 0,
+        "final": 0,
+        "total": 0,
+        "percentage": 0,
+        "grade": "N/A"
+      },
+      "Software Engineering": {
+        "assignment": 0,
+        "midterm": 0,
+        "final": 0,
+        "total": 0,
+        "percentage": 0,
+        "grade": "N/A"
+      }
+    },
+    "attendance": {
+      "Internet Web Programming": {
+        "present": 0,
+        "absent": 0,
+        "total": 30,
+        "percentage": 0
+      },
+      "Software Engineering": {
+        "present": 0,
+        "absent": 0,
+        "total": 30,
+        "percentage": 0
+      }
+    },
+    "gpa": 0,
+    "creditsCompleted": 0,
+    "profile": {
+      "email": "archana@student.edu",
+      "phone": "",
+      "address": "",
+      "dateOfBirth": "",
+      "enrollmentDate": "2025-09-10"
+    }
+  },
+  "Danny": {
+    "password": "cGFzc3dvcmQxMjNzYWx0",
+    "name": "Danny Jhonny",
+    "department": "CSE",
+    "semester": "5th",
+    "courses": [
+      "Internet Web Programming",
+      "Data Structures",
+      "Software Engineering"
+    ],
+    "grades": {
+      "Internet Web Programming": {
+        "assignment": 0,
+        "midterm": 0,
+        "final": 0,
+        "total": 0,
+        "percentage": 0,
+        "grade": "N/A"
+      },
+      "Data Structures": {
+        "assignment": 0,
+        "midterm": 0,
+        "final": 0,
+        "total": 0,
+        "percentage": 0,
+        "grade": "N/A"
+      },
+      "Software Engineering": {
+        "assignment": 0,
+        "midterm": 0,
+        "final": 0,
+        "total": 0,
+        "percentage": 0,
+        "grade": "N/A"
+      }
+    },
+    "attendance": {
+      "Internet Web Programming": {
+        "present": 0,
+        "absent": 0,
+        "total": 30,
+        "percentage": 0
+      },
+      "Data Structures": {
+        "present": 0,
+        "absent": 0,
+        "total": 30,
+        "percentage": 0
+      },
+      "Software Engineering": {
+        "present": 0,
+        "absent": 0,
+        "total": 30,
+        "percentage": 0
+      }
+    },
+    "gpa": 0,
+    "creditsCompleted": 0,
+    "profile": {
+      "email": "Danny@student.edu",
+      "phone": "",
+      "address": "",
+      "dateOfBirth": "",
+      "enrollmentDate": "2025-09-10"
+    }
+  }
+}
